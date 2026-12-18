@@ -1,0 +1,17 @@
+{
+  "name": "caldermobiletorque",
+  "version": "1.0.0",
+  "description": "Offline kinetic sculpture torque-balance and fabrication studio for InnovArt 2027.",
+  "private": true,
+  "type": "commonjs",
+  "dependencies": {},
+  "devDependencies": {},
+  "scripts": {
+    "icons": "node scripts/generate-icons.mjs",
+    "test": "node --test tests/caldermobiletorque.test.mjs",
+    "check": "node --check src/caldermobiletorque_engine.js && node --check src/app.js && node --check sw.js && node --check scripts/generate-icons.mjs && node --check tests/caldermobiletorque.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
