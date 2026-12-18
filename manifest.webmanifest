@@ -1,0 +1,24 @@
+{
+  "name": "CalderMobileTorque Studio",
+  "short_name": "MobileTorque",
+  "description": "Offline kinetic sculpture torque-balance and fabrication studio for InnovArt 2027.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f1ea",
+  "theme_color": "#18202b",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
