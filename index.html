@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18202b">
+  <title>CalderMobileTorque Studio</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">InnovArt 2027 offline studio</p>
+      <h1>CalderMobileTorque</h1>
+      <p class="subtitle">Hierarchical torque balance, rotational sweep clearance, and millimeter fabrication sheets for kinetic hanging sculpture.</p>
+    </div>
+    <div class="header-actions">
+      <button id="themeToggle" type="button">Toggle theme</button>
+      <button id="printButton" type="button">Print brief</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel controls" aria-label="Studio controls">
+      <section>
+        <h2>Composition</h2>
+        <label>Preset
+          <select id="presetSelect"></select>
+        </label>
+        <label>Rod density scale <span id="rodDensityValue">1.00x</span>
+          <input id="rodDensity" type="range" min="0.2" max="4" step="0.05" value="1">
+        </label>
+        <label>Sheet material scale <span id="sheetDensityValue">1.00x</span>
+          <input id="sheetDensity" type="range" min="0.2" max="4" step="0.05" value="1">
+        </label>
+        <label>Fin mass scale <span id="finMassValue">1.00x</span>
+          <input id="finMass" type="range" min="0.5" max="2" step="0.02" value="1">
+        </label>
+        <label>Drop wire scale <span id="dropScaleValue">1.00x</span>
+          <input id="dropScale" type="range" min="0.65" max="1.8" step="0.01" value="1">
+        </label>
+        <button id="autoClearance" type="button" class="primary">Auto-Clearance Fix</button>
+      </section>
+
+      <section>
+        <h2>Breeze</h2>
+        <div class="row-buttons">
+          <button id="playPause" type="button">Pause</button>
+          <button id="resetView" type="button">Reset</button>
+        </div>
+        <label>Rotation angle <span id="angleValue">0 deg</span>
+          <input id="angleScrub" type="range" min="0" max="360" step="1" value="0">
+        </label>
+        <label>Breeze strength <span id="breezeValue">18 deg/s</span>
+          <input id="breeze" type="range" min="0" max="55" step="1" value="18">
+        </label>
+      </section>
+
+      <section>
+        <h2>Export and workspace</h2>
+        <div class="download-grid">
+          <button data-download="svg" type="button">SVG cut-sheet</button>
+          <button data-download="csv" type="button">CSV BOM</button>
+          <button data-download="json" type="button">JSON workspace</button>
+          <button data-download="md" type="button">Markdown brief</button>
+        </div>
+        <label class="file-label">Import workspace JSON
+          <input id="importJson" type="file" accept="application/json,.json">
+        </label>
+      </section>
+
+      <section class="metrics" aria-live="polite">
+        <h2>Statics summary</h2>
+        <dl id="metricsList"></dl>
+      </section>
+    </aside>
+
+    <section class="workspace">
+      <div id="validationBanner" class="validation"></div>
+
+      <article class="canvas-card wide">
+        <div class="card-title">
+          <h2>Animated kinetic elevation</h2>
+          <span>live fulcrums, hanging wires, depth-sorted breeze rotation</span>
+        </div>
+        <canvas id="elevationCanvas"></canvas>
+      </article>
+
+      <article class="canvas-card">
+        <div class="card-title">
+          <h2>360 degree sweep map</h2>
+          <span>green clearance margins, red collision overlap</span>
+        </div>
+        <canvas id="sweepCanvas"></canvas>
+      </article>
+
+      <article class="canvas-card wide">
+        <div class="card-title">
+          <h2>Fabrication cut-sheet preview</h2>
+          <span>fin silhouettes, drill holes, pivot rulers</span>
+        </div>
+        <canvas id="sheetCanvas"></canvas>
+      </article>
+
+      <article class="canvas-card wide">
+        <div class="card-title">
+          <h2>Fulcrum schedule</h2>
+          <span>exact pivot positions measured from each left rod end</span>
+        </div>
+        <div class="table-wrap">
+          <table id="fulcrumTable">
+            <thead><tr><th>Rod</th><th>Length mm</th><th>Pivot mm</th><th>Rod mass g</th><th>Residual N mm</th><th>1 mm drill deg</th><th>1 g fin deg</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>Offline first. All solving, drawing, validation, and export generation happens locally in this browser.</p>
+  </footer>
+
+  <script src="src/caldermobiletorque_engine.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
