@@ -10,7 +10,7 @@ Open `index.html` in a browser. To try the service worker, run `python3 -m http.
 
 ## Tests
 
-Run `npm test` with Node.js for the 10 tests and `npm run check` for a syntax check.
+Run `npm test` with Node.js for the 9 tests and `npm run check` for a syntax check.
 
 ## What it does not do
 
