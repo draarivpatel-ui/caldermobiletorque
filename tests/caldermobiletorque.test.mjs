@@ -159,9 +159,11 @@ test('all six curated presets exist, solve exactly, conserve mass, and expose fa
   }
 });
 
-test('120 deterministic fuzzed mobile trees satisfy exact equilibrium and mass conservation', () => {
+const FUZZ_CASE_COUNT = 124;
+
+test(`${FUZZ_CASE_COUNT} deterministic fuzzed mobile trees satisfy exact equilibrium and mass conservation`, () => {
   const rand = mulberry32(20270227);
-  for (let i = 0; i < 124; i += 1) {
+  for (let i = 0; i < FUZZ_CASE_COUNT; i += 1) {
     const mobile = randomMobile(rand, i);
     const solution = E.solveMobile(mobile);
     verifyEquilibrium(solution, `fuzz ${i}`);
