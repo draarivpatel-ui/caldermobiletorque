@@ -159,14 +159,33 @@ test('all six curated presets exist, solve exactly, conserve mass, and expose fa
   }
 });
 
-test('120 deterministic fuzzed mobile trees satisfy exact equilibrium and mass conservation', () => {
+const FUZZ_CASE_COUNT = 124;
+
+test(`${FUZZ_CASE_COUNT} deterministic fuzzed mobile trees satisfy exact equilibrium and mass conservation`, () => {
   const rand = mulberry32(20270227);
-  for (let i = 0; i < 124; i += 1) {
+  for (let i = 0; i < FUZZ_CASE_COUNT; i += 1) {
     const mobile = randomMobile(rand, i);
     const solution = E.solveMobile(mobile);
     verifyEquilibrium(solution, `fuzz ${i}`);
     verifyMassConservation(solution, `fuzz ${i}`);
   }
+});
+
+test('fuzz test title and loop count agree by construction', () => {
+  const source = readFileSync(fileURLToPath(import.meta.url), 'utf8');
+  const lines = source.split('\n');
+  const literalTitle = source.match(/test\('(\d+) deterministic fuzzed mobile trees/);
+  const literalLoop = source.match(/for \(let i = 0; i < (\d+); i \+= 1\)/);
+  if (literalTitle || literalLoop) {
+    eq(literalTitle ? Number(literalTitle[1]) : null, literalLoop ? Number(literalLoop[1]) : null, 'fuzz title number and fuzz loop count are separate literals and must agree');
+    return;
+  }
+  const shared = source.match(/const FUZZ_CASE_COUNT = (\d+);/);
+  ok(shared !== null, 'fuzz case count is defined once as FUZZ_CASE_COUNT');
+  if (!shared) return;
+  ok(lines.some((line) => line.startsWith('test(`${FUZZ_CASE_COUNT} deterministic fuzzed mobile trees')), 'fuzz test title is built from FUZZ_CASE_COUNT');
+  ok(lines.some((line) => line.startsWith('  for (let i = 0; i < FUZZ_CASE_COUNT; i += 1)')), 'fuzz loop bound is FUZZ_CASE_COUNT');
+  ok(Number(shared[1]) > 0, 'shared fuzz case count is positive');
 });
 
 test('beam self-weight shifts the exact fulcrum toward center versus the massless approximation', () => {
