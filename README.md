@@ -20,4 +20,6 @@ It does not simulate air flow, material strength, or a physical build. Clearance
 
 `src/caldermobiletorque_engine.js` holds the statics. For each rod it places the pivot at `L * (rightMass + rodMass / 2) / totalMass`, balancing the attachment moments and the uniform rod's own weight. It then combines subtree masses and sweep radii, checks sibling envelopes against the requested clearance, and applies optional drop-wire or rod-arm adjustments.
 
-AI coding tools helped build this project.
+## AI assistance
+
+AI coding tools wrote most of the code and tests.
